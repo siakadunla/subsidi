@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Mahasiswa SIAKAD - Universitas Langlangbuana</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        unla: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(224, 242, 254, 0.9);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .bright-blue-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 45%, #0284c7 100%);
+            background-attachment: fixed;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 4px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bright-blue-bg min-h-screen text-slate-800 font-sans antialiased selection:bg-sky-500 selection:text-white pb-12">
+
+    <!-- Top Notification Bar -->
+    <div class="bg-sky-950 text-sky-100 text-xs py-2 px-4 text-center shadow-sm flex items-center justify-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium">Semester Genap 2026/2027 Aktif | SIAKAD UNLA</span>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 glass-header border-b border-sky-200/80 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- UNLA Brand & Logo -->
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-amber-400 via-sky-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg shadow-sky-500/30 text-white font-bold text-xl border-2 border-white transform hover:scale-105 transition-transform duration-200">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sky-950 font-black text-base sm:text-xl tracking-tight leading-tight">UNIVERSITAS LANGLANGBUANA</h1>
+                        <p class="text-sky-600 font-bold text-xs tracking-wider">SIAKAD - Academic Student Portal</p>
+                    </div>
+                </div>
+
+                <!-- Student Quick Info Profile -->
+                <div class="hidden md:flex items-center space-x-3 bg-sky-50/90 border border-sky-200 rounded-full py-1.5 px-4 shadow-sm hover:shadow transition-all">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-sky-600 to-blue-700 text-white flex items-center justify-center shadow-md ring-2 ring-sky-300">
+                        <i class="fa-solid fa-user-tie text-lg"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm font-bold text-slate-900 leading-tight">John Dezane Al Zidane</p>
+                        <p class="text-xs text-sky-700 font-bold">NPM: 41151010250020</p>
+                    </div>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-emerald-300 uppercase tracking-wider">Aktif</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+        <!-- Welcome Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 border border-white/40 p-6 sm:p-8 shadow-2xl shadow-sky-900/20 mb-8 text-white">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-white/20 border border-white/30 rounded-full text-sky-100 text-xs font-semibold mb-3 backdrop-blur-md shadow-sm">
+                        <i class="fa-solid fa-university mr-1.5"></i> Fakultas Hukum - ILMU HUKUM
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight">Selamat Datang Kembali, John!</h2>
+                    <p class="text-sky-100 mt-1 text-sm max-w-xl leading-relaxed">
+                        Akses informasi akademis, cek riwayat nilai KHS, dan lakukan pembayaran biaya kuliah via QRIS maupun Virtual Account.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="switchTab('qris')" class="flex-1 sm:flex-none px-6 py-3.5 bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/30 transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-wallet text-lg"></i>
+                        <span>Cek & Bayar Tagihan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex border-b border-sky-200/90 mb-8 overflow-x-auto no-scrollbar gap-2 sm:gap-4">
+            <button id="tab-btn-profil" onclick="switchTab('profil')" class="tab-btn py-3.5 px-6 text-sm sm:text-base font-extrabold border-b-2 border-sky-800 text-sky-950 flex items-center gap-2.5 transition-all shrink-0">
+                <i class="fa-solid fa-user-tie"></i> Profil Mahasiswa
+            </button>
+            <button id="tab-btn-nilai" onclick="switchTab('nilai')" class="tab-btn py-3.5 px-6 text-sm sm:text-base font-bold border-b-2 border-transparent text-sky-900 hover:text-sky-950 flex items-center gap-2.5 transition-all shrink-0">
+                <i class="fa-solid fa-award"></i> Nilai & Hasil Studi (KHS)
+            </button>
+            <button id="tab-btn-qris" onclick="switchTab('qris')" class="tab-btn py-3.5 px-6 text-sm sm:text-base font-bold border-b-2 border-transparent text-sky-900 hover:text-sky-950 flex items-center gap-2.5 transition-all shrink-0">
+                <i class="fa-solid fa-wallet"></i> Tagihan / Pembayaran
+            </button>
+        </div>
+
+        <!-- TAB CONTENT 1: PROFIL MAHASISWA -->
+        <section id="tab-profil" class="tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left Info Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl text-center flex flex-col items-center border border-white">
+                    <div class="relative mb-5">
+                        <div class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-xl ring-4 ring-white">
+                            <i class="fa-solid fa-user-tie text-6xl"></i>
+                        </div>
+                        <span class="absolute bottom-1 right-1 bg-emerald-500 w-5 h-5 rounded-full ring-4 ring-white shadow-sm" title="Status Aktif"></span>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">John Dezane Al Zidane</h3>
+                    <p class="text-sky-700 font-extrabold text-sm mt-1">NPM: 41151010250020</p>
+                    <span class="mt-3 px-3.5 py-1 bg-sky-100 text-sky-900 rounded-full text-xs font-black border border-sky-200">
+                        S1 ILMU HUKUM
+                    </span>
+
+                    <div class="w-full border-t border-slate-200/80 my-6"></div>
+
+                    <!-- Quick Academic Stats -->
+                    <div class="grid grid-cols-2 gap-4 w-full">
+                        <div class="p-4 bg-sky-50/90 rounded-2xl border border-sky-100 text-center shadow-sm">
+                            <span class="text-xs text-slate-500 block font-bold">IPK Kumulatif</span>
+                            <span class="text-2xl font-black text-sky-800">3.82</span>
+                        </div>
+                        <div class="p-4 bg-sky-50/90 rounded-2xl border border-sky-100 text-center shadow-sm">
+                            <span class="text-xs text-slate-500 block font-bold">Total SKS</span>
+                            <span class="text-2xl font-black text-sky-800">114</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Detail Info -->
+                <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 border border-white">
+                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-4">
+                        <h3 class="text-lg font-black text-slate-900 flex items-center gap-2.5">
+                            <i class="fa-solid fa-id-card text-sky-600 text-xl"></i> Biodata Lengkap Mahasiswa
+                        </h3>
+                        <button onclick="showToast('Fitur Ubah Data memerlukan persetujuan Dosen Wali')" class="text-xs text-sky-800 font-extrabold flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 px-3.5 py-2 rounded-xl transition-all">
+                            <i class="fa-solid fa-pen-to-square"></i> Ajukan Perubahan
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6 text-sm">
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Nama Lengkap</span>
+                            <span class="font-extrabold text-slate-900 text-base">John Dezane Al Zidane</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Nomor Pokok Mahasiswa (NPM)</span>
+                            <span class="font-extrabold text-slate-900 text-base">41151010250020</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Fakultas</span>
+                            <span class="font-bold text-slate-800">Fakultas Hukum</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Program Studi</span>
+                            <span class="font-bold text-slate-800">SARJANA Hukum (S1)</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Semester / Kelas</span>
+                            <span class="font-bold text-slate-800">Semester 3 / A1-21</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Dosen Wali</span>
+                            <span class="font-bold text-slate-800">YANA KUSNADI SRIJADI, SH., MH.</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Email Kampus</span>
+                            <span class="font-bold text-slate-800">john.dezane@student.unla.ac.id</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Nomor Telepon/WA</span>
+                            <span class="font-bold text-slate-800">+62 812-3456-7890</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Alamat Kampus</span>
+                            <span class="font-bold text-slate-800">Jl. Karapitan No. 116, Lengkong, Kota Bandung, Jawa Barat 40261</span>
+                        </div>
+                    </div>
+
+                    <!-- Campus Location Note -->
+                    <div class="bg-sky-50/90 rounded-2xl p-4 border border-sky-200 flex items-start gap-3 mt-4 shadow-sm">
+                        <i class="fa-solid fa-location-dot text-sky-600 text-xl mt-0.5"></i>
+                        <div class="text-xs text-slate-600">
+                            <p class="font-black text-slate-900">Universitas Langlangbuana (UNLA)</p>
+                            <p class="mt-0.5">Jl. Karapitan No.116, Cikawao, Kec. Lengkong, Kota Bandung, Jawa Barat 40261</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB CONTENT 2: NILAI AKADEMIK -->
+        <section id="tab-nilai" class="tab-content hidden space-y-6">
+            
+            <!-- Summary GPA Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5 shadow-lg border border-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">IPK Semester Ini</p>
+                            <h4 class="text-3xl font-black text-sky-800 mt-1">3.88</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block mt-3 text-xs font-bold text-emerald-600">
+                        <i class="fa-solid fa-arrow-up mr-1"></i> +0.06 dari semester lalu
+                    </span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 shadow-lg border border-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">SKS Diambil</p>
+                            <h4 class="text-3xl font-black text-slate-800 mt-1">22 SKS</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block mt-3 text-xs font-bold text-slate-500">Maksimal 24 SKS</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 shadow-lg border border-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">Mata Kuliah Lulus</p>
+                            <h4 class="text-3xl font-black text-emerald-600 mt-1">7 / 7</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block mt-3 text-xs font-bold text-emerald-600">100% Tingkat Kelulusan</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 shadow-lg border border-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">Predikat Sementara</p>
+                            <h4 class="text-xl font-black text-amber-600 mt-2">Dengan Pujian</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                    </div>
+                    <span class="inline-block mt-3 text-xs font-bold text-slate-500">Cum Laude Candidate</span>
+                </div>
+            </div>
+
+            <!-- Grades Table Container -->
+            <div class="glass-card rounded-3xl shadow-xl border border-white overflow-hidden">
+                <div class="p-6 border-b border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900">Kartu Hasil Studi (KHS)</h3>
+                        <p class="text-xs text-slate-500 font-medium">Tahun Akademik 2026/2027 Ganjil</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="semester-select" class="text-xs text-slate-700 font-bold">Semester:</label>
+                        <select id="semester-select" class="bg-white border border-sky-200 text-slate-800 text-xs rounded-xl p-2.5 focus:ring-sky-500 focus:border-sky-500 font-bold shadow-sm">
+                            <option value="6" selected>Semester 6 (Sekarang)</option>
+                            <option value="5">Semester 3</option>
+                            <option value="4">Semester 2</option>
+                            <option value="3">Semester 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-sky-50/90 text-sky-950 text-xs font-black uppercase tracking-wider">
+                                <th class="py-4 px-6">Kode MK</th>
+                                <th class="py-4 px-6">Mata Kuliah</th>
+                                <th class="py-4 px-6 text-center">SKS</th>
+                                <th class="py-4 px-6 text-center">Nilai Angka</th>
+                                <th class="py-4 px-6 text-center">Nilai Huruf</th>
+                                <th class="py-4 px-6 text-center">Bobot</th>
+                                <th class="py-4 px-6 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm font-semibold text-slate-700">
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3201</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM KRIMINOLOGI</td>
+                                <td class="py-4 px-6 text-center">3</td>
+                                <td class="py-4 px-6 text-center font-black">88.5</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-black text-xs">A</span></td>
+                                <td class="py-4 px-6 text-center">4.00</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3202</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM INTERNASIONAL</td>
+                                <td class="py-4 px-6 text-center">3</td>
+                                <td class="py-4 px-6 text-center font-black">91.0</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-black text-xs">A</span></td>
+                                <td class="py-4 px-6 text-center">4.00</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3203</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM TATA NEGARA</td>
+                                <td class="py-4 px-6 text-center">3</td>
+                                <td class="py-4 px-6 text-center font-black">82.0</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-lg font-black text-xs">A-</span></td>
+                                <td class="py-4 px-6 text-center">3.75</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3204</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM POLITIK DAN HAM</td>
+                                <td class="py-4 px-6 text-center">4</td>
+                                <td class="py-4 px-6 text-center font-black">87.0</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-black text-xs">A</span></td>
+                                <td class="py-4 px-6 text-center">4.00</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3205</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM PSIKOLOGI</td>
+                                <td class="py-4 px-6 text-center">3</td>
+                                <td class="py-4 px-6 text-center font-black">79.5</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-lg font-black text-xs">B+</span></td>
+                                <td class="py-4 px-6 text-center">3.50</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3206</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM PIDANA</td>
+                                <td class="py-4 px-6 text-center">2</td>
+                                <td class="py-4 px-6 text-center font-black">90.0</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-black text-xs">A</span></td>
+                                <td class="py-4 px-6 text-center">4.00</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/60 transition-colors">
+                                <td class="py-4 px-6 font-mono text-xs text-sky-800 font-bold">IF3207</td>
+                                <td class="py-4 px-6 font-extrabold text-slate-900">HUKUM PERDATA</td>
+                                <td class="py-4 px-6 text-center">4</td>
+                                <td class="py-4 px-6 text-center font-black">89.0</td>
+                                <td class="py-4 px-6 text-center"><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-black text-xs">A</span></td>
+                                <td class="py-4 px-6 text-center">4.00</td>
+                                <td class="py-4 px-6 text-center"><span class="text-xs text-emerald-600 font-bold">Lulus</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-4 bg-sky-50/50 border-t border-slate-200/80 flex justify-between items-center text-xs text-slate-500">
+                    <span class="font-bold text-slate-600">Menampilkan 7 Mata Kuliah (Total 22 SKS)</span>
+                    <button onclick="showToast('Mengunduh KHS Cetak PDF...')" class="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white rounded-xl font-black flex items-center gap-2 transition-all shadow-md shadow-sky-700/20 active:scale-95">
+                        <i class="fa-solid fa-file-pdf text-sm"></i> Cetak KHS (PDF)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB CONTENT 3: TAGIHAN -->
+        <section id="tab-qris" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Bill Details Section with Individual Payment Buttons -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 border border-white">
+                    <div class="border-b border-slate-200/80 pb-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">Rincian Tagihan Kuliah</h3>
+                            <p class="text-xs text-slate-500 font-medium">Tahun Akademik 2026/2027 Ganjil</p>
+                        </div>
+                        <button onclick="resetPayments()" class="text-xs text-sky-800 hover:text-sky-950 font-black bg-sky-100 hover:bg-sky-200 px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Individual Bill Items -->
+                    <div class="space-y-4" id="bills-container">
+                        
+                        <!-- Item 1 -->
+                        <div id="bill-card-1" class="p-4 sm:p-5 bg-sky-50/80 rounded-2xl border border-sky-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:shadow-md">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="font-extrabold text-slate-900 text-base">Biaya Pendidikan Semester 4 (Tahap 2)</p>
+                                    <span id="badge-1" class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-black rounded-full border border-amber-200 shrink-0">Belum Bayar</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">Semester 4 - (Biaya Pendidikan Cicilan 4, 5, 6)</p>
+                                <p class="text-lg font-black text-sky-800">Rp 3.000.000</p>
+                            </div>
+                            <button id="pay-btn-1" onclick="openPaymentModal(1, 'Biaya Pendidikan Semester 4 (Tahap 2)', 3000000)" class="w-full sm:w-auto px-5 py-2.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white text-xs font-black rounded-xl shadow-md shadow-sky-700/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Bayar Tagihan</span>
+                            </button>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div id="bill-card-2" class="p-4 sm:p-5 bg-sky-50/80 rounded-2xl border border-sky-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:shadow-md">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="font-extrabold text-slate-900 text-base">Biaya Pendidikan Semester 4 (Tahap 1)</p>
+                                    <span id="badge-2" class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-black rounded-full border border-amber-200 shrink-0">Belum Bayar</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">Semester 4 - (Biaya Pendidikan Cicilan 1, 2, 3)</p>
+                                <p class="text-lg font-black text-sky-800">Rp 3.000.000</p>
+                            </div>
+                            <button id="pay-btn-2" onclick="openPaymentModal(2, 'Biaya Pendidikan Semester 4 (Tahap 1)', 3000000)" class="w-full sm:w-auto px-5 py-2.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white text-xs font-black rounded-xl shadow-md shadow-sky-700/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Bayar Tagihan</span>
+                            </button>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div id="bill-card-3" class="p-4 sm:p-5 bg-sky-50/80 rounded-2xl border border-sky-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:shadow-md">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="font-extrabold text-slate-900 text-base">Ujian Tengah Semester (UTS)</p>
+                                    <span id="badge-3" class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-black rounded-full border border-amber-200 shrink-0">Belum Bayar</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">Biaya Administrasi & Kartu Ujian Tengah Semester</p>
+                                <p class="text-lg font-black text-sky-800">Rp 150.000</p>
+                            </div>
+                            <button id="pay-btn-3" onclick="openPaymentModal(3, 'Ujian Tengah Semester (UTS)', 150000)" class="w-full sm:w-auto px-5 py-2.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white text-xs font-black rounded-xl shadow-md shadow-sky-700/20 transition-all flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Bayar Tagihan</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Summary Area -->
+                    <div class="border-t border-slate-200/80 pt-4 space-y-2">
+                        <div class="flex justify-between text-sm text-slate-600 font-bold">
+                            <span>Sisa Belum Dibayar</span>
+                            <span id="unpaid-total" class="font-black text-amber-700">Rp 6.150.000</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-600 font-bold">
+                            <span>Total Sudah Dilunasi</span>
+                            <span id="paid-total" class="font-black text-emerald-600">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Instruction Card -->
+                    <div class="p-4 bg-sky-100/70 rounded-2xl border border-sky-200 text-xs text-sky-950 space-y-2">
+                        <p class="font-black flex items-center gap-1.5 text-sky-900">
+                            <i class="fa-solid fa-circle-info"></i> Petunjuk Pembayaran:
+                        </p>
+                        <p class="text-slate-700 leading-relaxed font-medium">
+                            Klik tombol <strong>"Bayar Tagihan"</strong> pada item yang ingin dilunasi. Anda dapat memilih pembayaran melalui <strong>QRIS (Semua E-Wallet & M-Banking)</strong> atau <strong>Virtual Account (VA Permata Bank & VA Bank Syariah Indonesia)</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Metode Pembayaran Info & Quick Preview -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-white flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="border-b border-slate-200/80 pb-4">
+                            <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-building-columns text-sky-600"></i> Kanal Pembayaran Resmi
+                            </h3>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Terverifikasi otomatis ke sistem SIAKAD UNLA</p>
+                        </div>
+
+                        <!-- Quick VA Info Cards -->
+                        <div class="space-y-3">
+                            <!-- VA 1: PERMATA BANK -->
+                            <div class="p-4 bg-white rounded-2xl border border-sky-200 shadow-sm space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 bg-orange-100 text-orange-800 font-black text-xs rounded-lg">VA PERMATA BANK</span>
+                                    <span class="text-[11px] font-bold text-emerald-600"><i class="fa-solid fa-bolt mr-1"></i>Otomatis</span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-600">A.N. JKT 888036</p>
+                                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                    <span class="font-mono font-black text-slate-900 text-sm tracking-wider">8545580000888036</span>
+                                    <button onclick="copyText('8545580000888036', 'Nomor VA Permata Bank')" class="text-xs bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold px-2.5 py-1.5 rounded-lg transition-all active:scale-95">
+                                        <i class="fa-regular fa-copy mr-1"></i>Salin
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- VA 2: BANK SYARIAH INDONESIA (BSI) -->
+                            <div class="p-4 bg-white rounded-2xl border border-sky-200 shadow-sm space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 bg-teal-100 text-teal-900 font-black text-xs rounded-lg">VA BANK SYARIAH INDONESIA</span>
+                                    <span class="text-[11px] font-bold text-emerald-600"><i class="fa-solid fa-bolt mr-1"></i>Otomatis</span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-600">A.N. JKT 888036</p>
+                                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                    <span class="font-mono font-black text-slate-900 text-sm tracking-wider">90050561305888036</span>
+                                    <button onclick="copyText('90050561305888036', 'Nomor VA Bank Syariah Indonesia')" class="text-xs bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold px-2.5 py-1.5 rounded-lg transition-all active:scale-95">
+                                        <i class="fa-regular fa-copy mr-1"></i>Salin
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- QRIS Info -->
+                            <div class="p-4 bg-white rounded-2xl border border-sky-200 shadow-sm flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-qrcode"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-slate-900 text-sm">QRIS UNLA</p>
+                                        <p class="text-[11px] text-slate-500 font-medium">Gopay, OVO, DANA, ShopeePay, BCA, BRI</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 bg-sky-50 text-sky-700 font-extrabold text-[11px] rounded-lg border border-sky-200">Tersedia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-sky-50 p-3.5 rounded-2xl border border-sky-100 text-xs text-slate-600 font-semibold">
+                        Silakan klik tombol <span class="font-black text-sky-800">"Bayar Tagihan"</span> pada item tagihan di sebelah kiri untuk memilih QRIS atau Virtual Account.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Payment Modal (QRIS + 2 Virtual Accounts) -->
+    <div id="payment-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl border border-slate-100 space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-black text-slate-900 text-base sm:text-lg">Pilih Metode Pembayaran</span>
+                <button onclick="closeModalOnly()" class="text-slate-400 hover:text-slate-700 font-bold text-xl p-1 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Item Detail Banner -->
+            <div class="bg-sky-50/90 p-3.5 rounded-2xl border border-sky-100 text-left space-y-1">
+                <span class="text-[10px] uppercase tracking-wider font-black text-sky-700">Komponen Tagihan</span>
+                <p id="modal-bill-title" class="font-black text-slate-900 text-sm sm:text-base leading-snug">Nama Tagihan</p>
+                <div class="flex justify-between items-end pt-1">
+                    <span class="text-xs text-slate-500 font-semibold">Nominal Tagihan</span>
+                    <span id="modal-bill-amount" class="text-lg sm:text-xl font-black text-sky-700">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Method Switcher Tabs (QRIS, VA Permata Bank, VA BSI) -->
+            <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                <button id="method-btn-qris" onclick="selectPaymentMethod('qris')" class="method-btn py-2 px-2 rounded-xl text-xs font-black bg-white text-sky-800 shadow-sm transition-all flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-qrcode text-sm"></i>
+                    <span>QRIS</span>
+                </button>
+                <button id="method-btn-permata" onclick="selectPaymentMethod('permata')" class="method-btn py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-building-columns text-sm"></i>
+                    <span>VA Permata</span>
+                </button>
+                <button id="method-btn-bsi" onclick="selectPaymentMethod('bsi')" class="method-btn py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-landmark text-sm"></i>
+                    <span>VA BSI</span>
+                </button>
+            </div>
+
+            <!-- PANEL 1: QRIS (Menggunakan file qris.jpg di folder yang sama dengan index.html) -->
+            <div id="method-panel-qris" class="method-panel space-y-3">
+                <div class="bg-white p-3 rounded-3xl border-2 border-sky-200 shadow-md w-full max-w-[270px] sm:max-w-[290px] mx-auto">
+                    <div class="flex items-center justify-between px-2 pb-2 border-b border-slate-100 mb-2">
+                        <span class="text-[11px] font-black text-slate-800 tracking-wider">QRIS UNLA</span>
+                        <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">NMID: ID1026630380016</span>
+                    </div>
+                    <div id="qris-wrapper" class="w-full rounded-2xl border border-slate-100 bg-white flex items-center justify-center overflow-hidden mx-auto relative">
+                        <img id="qris-image"
+                             src="./qris.jpg"
+                             data-attempt="0"
+                             onerror="handleQrisImageError(this)"
+                             alt="Kode QRIS Pembayaran UNLA"
+                             class="w-full h-auto max-h-[340px] object-contain block">
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-semibold mt-2">
+                        Scan kode QRIS di atas menggunakan aplikasi M-Banking atau E-Wallet Anda.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PANEL 2: VIRTUAL ACCOUNT PERMATA BANK -->
+            <div id="method-panel-permata" class="method-panel hidden space-y-3 text-left">
+                <div class="p-4 bg-orange-50/70 rounded-2xl border border-orange-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-orange-600 text-white text-xs font-black rounded-lg">PERMATA BANK VIRTUAL ACCOUNT</span>
+                        <span class="text-xs font-bold text-slate-600">A.N. JKT 888036</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-500 font-bold block">Nomor Virtual Account (A.N. JKT 888036)</span>
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-orange-200 mt-1 shadow-sm">
+                            <span id="va-number-permata" class="font-mono font-black text-base sm:text-lg text-slate-900 tracking-wider">8545580000888036</span>
+                            <button onclick="copyText('8545580000888036', 'Nomor VA Permata Bank')" class="px-3 py-1.5 bg-orange-100 hover:bg-orange-200 text-orange-900 font-black text-xs rounded-lg transition-all active:scale-95 shrink-0">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-slate-600 space-y-1 bg-white/80 p-3 rounded-xl border border-orange-100">
+                        <p class="font-black text-slate-800">Cara Pembayaran VA Permata Bank:</p>
+                        <p>1. Buka PermataMobile X / ATM Permata Bank.</p>
+                        <p>2. Pilih menu <strong>Transfer &gt; Virtual Account Billing</strong>.</p>
+                        <p>3. Masukkan nomor VA di atas (A.N. JKT 888036), pastikan nominal sesuai, lalu konfirmasi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: VIRTUAL ACCOUNT BANK SYARIAH INDONESIA (BSI) -->
+            <div id="method-panel-bsi" class="method-panel hidden space-y-3 text-left">
+                <div class="p-4 bg-teal-50/70 rounded-2xl border border-teal-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-teal-700 text-white text-xs font-black rounded-lg">BSI VIRTUAL ACCOUNT</span>
+                        <span class="text-xs font-bold text-slate-600">A.N. JKT 888036</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-500 font-bold block">Nomor Virtual Account (A.N. JKT 888036)</span>
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-teal-200 mt-1 shadow-sm">
+                            <span id="va-number-bsi" class="font-mono font-black text-base sm:text-lg text-slate-900 tracking-wider">90050561305888036</span>
+                            <button onclick="copyText('90050561305888036', 'Nomor VA Bank Syariah Indonesia')" class="px-3 py-1.5 bg-teal-100 hover:bg-teal-200 text-teal-900 font-black text-xs rounded-lg transition-all active:scale-95 shrink-0">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-slate-600 space-y-1 bg-white/80 p-3 rounded-xl border border-teal-100">
+                        <p class="font-black text-slate-800">Cara Pembayaran VA Bank Syariah Indonesia:</p>
+                        <p>1. Buka aplikasi <strong>BYOND by BSI</strong> / BSI Net Banking / ATM BSI.</p>
+                        <p>2. Pilih menu <strong>Pembayaran &gt; Akademik / Virtual Account</strong>.</p>
+                        <p>3. Masukkan nomor VA di atas (A.N. JKT 888036), periksa nominal tagihan, lalu selesaikan transaksi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation Confirm Button -->
+            <div class="pt-1 space-y-2">
+                <button id="pay-confirm-btn" onclick="processIndividualPayment()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black rounded-2xl shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-circle-check text-base"></i>
+                    <span id="confirm-btn-text">Konfirmasi Pembayaran QRIS</span>
+                </button>
+                <button onclick="closeModalOnly()" class="w-full py-2 text-slate-500 hover:text-slate-800 font-bold text-xs">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm transform translate-y-24 opacity-0 transition-all duration-300 z-50 border border-slate-700">
+        <i class="fa-solid fa-circle-info text-sky-400 text-base shrink-0"></i>
+        <span id="toast-message" class="font-medium">Pesan notifikasi</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const billsState = {
+            1: { name: 'Biaya Pendidikan Semester 4 (Tahap 2)', amount: 3000000, paid: false },
+            2: { name: 'Biaya Pendidikan Semester 4 (Tahap 1)', amount: 3000000, paid: false },
+            3: { name: 'Ujian Tengah Semester (UTS)', amount: 150000, paid: false }
+        };
+
+        let currentActiveBillId = null;
+        let currentPaymentMethod = 'qris';
+
+        // Cadangan SVG QR jika file qris.jpg belum ditemukan di folder
+        function generateOfflineQrisSvgDataUri(billAmount) {
+            const size = 29;
+            const cell = 8;
+            const pad = 16;
+            const total = size * cell + pad * 2;
+            const seedStr = `SIAKAD-UNLA-ID1026630380016-${billAmount || 3000000}`;
+            let hash = 2166136261;
+            for (let i = 0; i < seedStr.length; i++) {
+                hash ^= seedStr.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            function isFinder(r, c) {
+                return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+            }
+
+            function finderColor(r, c) {
+                const lr = r < 7 ? r : r - (size - 7);
+                const lc = c < 7 ? c : c - (size - 7);
+                if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+                if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+                return false;
+            }
+
+            let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (r >= 11 && r <= 17 && c >= 11 && c <= 17) continue;
+                    let fill = false;
+                    if (isFinder(r, c)) {
+                        fill = finderColor(r, c);
+                    } else if ((r === 8 && c < 7) || (c === 8 && r < 7) || (r === 8 && c >= size - 7) || (c === 8 && r >= size - 7)) {
+                        fill = false;
+                    } else if (r === 6 || c === 6) {
+                        fill = (r + c) % 2 === 0;
+                    } else {
+                        hash = (Math.imul(hash ^ (r * 37 + c * 17), 1664525) + 1013904223) >>> 0;
+                        fill = (hash & 1) === 1;
+                    }
+                    if (fill) {
+                        rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#0f172a"/>`;
+                    }
+                }
+            }
+            const cx = total / 2;
+            const cy = total / 2;
+            rects += `<rect x="${cx - 24}" y="${cy - 14}" width="48" height="28" rx="6" fill="#0284c7"/>`;
+            rects += `<text x="${cx}" y="${cy + 4}" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">QRIS</text>`;
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="300" height="300">${rects}</svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // Menangani perbedaan ekstensi/kapitalisasi di GitHub Pages (case-sensitive)
+        function handleQrisImageError(img) {
+            const attempt = parseInt(img.getAttribute('data-attempt') || '0', 10);
+            const activeAmount = currentActiveBillId && billsState[currentActiveBillId] ? billsState[currentActiveBillId].amount : 3000000;
+            const fallbacks = [
+                './qris.JPG',
+                './QRIS.jpg',
+                './QRIS.JPG',
+                './qris.jpeg',
+                './qris.png',
+                generateOfflineQrisSvgDataUri(activeAmount)
+            ];
+
+            if (attempt < fallbacks.length) {
+                img.setAttribute('data-attempt', attempt + 1);
+                img.src = fallbacks[attempt];
+            }
+        }
+
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-sky-800', 'text-sky-950', 'font-extrabold');
+                btn.classList.add('border-transparent', 'text-sky-900', 'font-bold');
+            });
+
+            const activeContent = document.getElementById(`tab-${tabName}`);
+            if (activeContent) activeContent.classList.remove('hidden');
+
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-sky-900', 'font-bold');
+                activeBtn.classList.add('border-sky-800', 'text-sky-950', 'font-extrabold');
+            }
+        }
+
+        function formatIDR(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        function selectPaymentMethod(method) {
+            currentPaymentMethod = method;
+
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-sky-800', 'shadow-sm', 'font-black');
+                btn.classList.add('text-slate-600', 'font-bold');
+            });
+
+            const activeBtn = document.getElementById(`method-btn-${method}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'font-bold');
+                activeBtn.classList.add('bg-white', 'text-sky-800', 'shadow-sm', 'font-black');
+            }
+
+            document.querySelectorAll('.method-panel').forEach(panel => panel.classList.add('hidden'));
+            const activePanel = document.getElementById(`method-panel-${method}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            const btnText = document.getElementById('confirm-btn-text');
+            if (method === 'qris') {
+                btnText.innerText = 'Konfirmasi Pembayaran QRIS';
+            } else if (method === 'permata') {
+                btnText.innerText = 'Konfirmasi Transfer VA Permata Bank';
+            } else if (method === 'bsi') {
+                btnText.innerText = 'Konfirmasi Transfer VA BSI';
+            }
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`${label} (${text}) berhasil disalin!`);
+                });
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`${label} (${text}) berhasil disalin!`);
+            }
+        }
+
+        function openPaymentModal(id, title, amount) {
+            currentActiveBillId = id;
+            document.getElementById('modal-bill-title').innerText = title;
+            document.getElementById('modal-bill-amount').innerText = formatIDR(amount);
+
+            const qrisImg = document.getElementById('qris-image');
+            if (qrisImg) {
+                qrisImg.setAttribute('data-attempt', '0');
+                qrisImg.src = './qris.jpg';
+            }
+
+            selectPaymentMethod('qris');
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closeModalOnly() {
+            document.getElementById('payment-modal').classList.add('hidden');
+            currentActiveBillId = null;
+        }
+
+        function processIndividualPayment() {
+            if (!currentActiveBillId) return;
+
+            const confirmBtn = document.getElementById('pay-confirm-btn');
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i><span>Memverifikasi Pembayaran...</span>`;
+
+            const methodLabel = currentPaymentMethod === 'qris' ? 'QRIS' :
+                                currentPaymentMethod === 'permata' ? 'VA Permata Bank' : 'VA BSI';
+
+            setTimeout(() => {
+                const id = currentActiveBillId;
+                billsState[id].paid = true;
+
+                const card = document.getElementById(`bill-card-${id}`);
+                const badge = document.getElementById(`badge-${id}`);
+                const payBtn = document.getElementById(`pay-btn-${id}`);
+
+                card.classList.remove('bg-sky-50/80', 'border-sky-200');
+                card.classList.add('bg-emerald-50/90', 'border-emerald-300');
+
+                badge.className = 'px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-black rounded-full border border-emerald-300 shrink-0';
+                badge.innerHTML = `<i class="fa-solid fa-check mr-1"></i>LUNAS (${methodLabel})`;
+
+                payBtn.className = 'w-full sm:w-auto px-4 py-2 bg-emerald-100 text-emerald-800 text-xs font-black rounded-xl border border-emerald-300 cursor-default shrink-0 flex items-center justify-center gap-1.5';
+                payBtn.disabled = true;
+                payBtn.onclick = null;
+                payBtn.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> Terbayar`;
+
+                updateTotals();
+
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check text-base"></i><span id="confirm-btn-text">Konfirmasi Pembayaran QRIS</span>`;
+                closeModalOnly();
+
+                showToast(`Pembayaran ${billsState[id].name} via ${methodLabel} BERHASIL LUNAS!`);
+            }, 1200);
+        }
+
+        function updateTotals() {
+            let unpaid = 0;
+            let paid = 0;
+
+            Object.keys(billsState).forEach(id => {
+                if (billsState[id].paid) {
+                    paid += billsState[id].amount;
+                } else {
+                    unpaid += billsState[id].amount;
+                }
+            });
+
+            document.getElementById('unpaid-total').innerText = formatIDR(unpaid);
+            document.getElementById('paid-total').innerText = formatIDR(paid);
+        }
+
+        function resetPayments() {
+            Object.keys(billsState).forEach(id => {
+                billsState[id].paid = false;
+
+                const card = document.getElementById(`bill-card-${id}`);
+                const badge = document.getElementById(`badge-${id}`);
+                const payBtn = document.getElementById(`pay-btn-${id}`);
+
+                card.className = 'p-4 sm:p-5 bg-sky-50/80 rounded-2xl border border-sky-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:shadow-md';
+
+                badge.className = 'px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-black rounded-full border border-amber-200 shrink-0';
+                badge.innerText = 'Belum Bayar';
+
+                payBtn.className = 'w-full sm:w-auto px-5 py-2.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white text-xs font-black rounded-xl shadow-md shadow-sky-700/20 transition-all flex items-center justify-center gap-2 shrink-0';
+                payBtn.disabled = false;
+                payBtn.onclick = function() { openPaymentModal(id, billsState[id].name, billsState[id].amount); };
+                payBtn.innerHTML = `<i class="fa-solid fa-credit-card"></i><span>Bayar Tagihan</span>`;
+            });
+
+            updateTotals();
+            showToast("Semua status pembayaran berhasil di-reset");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
